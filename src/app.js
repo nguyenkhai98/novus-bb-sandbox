@@ -1,8 +1,12 @@
 // Minimal front-end so the Novus instrumentation agent has something to look at.
-import pendo from 'pendo-io-agent';
+
+// Boot the Pendo SDK once with an anonymous visitor.
+pendo.initialize({
+  visitor: { id: "" },
+});
 
 export function initAnalytics(visitorId, accountId) {
-  pendo.initialize({ visitor: { id: visitorId }, account: { id: accountId } });
+  pendo.identify({ visitor: { id: visitorId }, account: { id: accountId } });
 }
 
 export function CheckoutButton({ onPay }) {
